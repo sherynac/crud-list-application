@@ -1,4 +1,3 @@
-
 @import url(./brand.css);
 
 * {
@@ -21,6 +20,7 @@ body {
     background-color: white;
     display: flex;
     min-height: calc(100vh - 4rem);
+    min-height: calc(100dvh - 4rem);
     gap: 1rem;
     border-radius: var(--border-radius);
     overflow: hidden;
@@ -34,12 +34,15 @@ body {
 
 /* Left container */
 #login .left-container {
+    position: relative;
     overflow: hidden;
     background-color: var(--color-accent);
 }
 
+/* Absolute so the GIF's natural size can never stretch the layout */
 #login .left-container img {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -51,18 +54,18 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    /* More breathing room around the form */
     padding: 3.5rem 3rem;
     gap: 1.25rem;
 }
 
-/* Keep heading, form, and signup section aligned */
+/* Heading, form, and bottom section all share the same width and left edge */
 #login .right-container > h1,
 #login-form,
+#signup-form,
 .signup-container {
     width: 100%;
     max-width: 28rem;
+    text-align: left;
 }
 
 #login .right-container h1 {
@@ -72,38 +75,47 @@ body {
     margin: 0;
 }
 
-/* Login form */
-#login-form {
+/* Forms (login + signup) */
+#login-form,
+#signup-form {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
 
 .username-container,
+.email-container,
 .password-container {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 0.5rem;
 }
 
 .username-container label,
+.email-container label,
 .password-container label {
     color: var(--color-primary);
     font-size: var(--text-base);
 }
 
-.username-container input {
+.username-container input,
+.email-container input {
     width: 100%;
     color: var(--color-primary);
     border: none;
     border-bottom: 0.125rem solid var(--color-primary);
     outline: none;
     padding: 0.85rem 0;
+    background-color: transparent;
     font: inherit;
 }
 
-.username-container input:focus {
-    border-bottom: 0.1875rem solid var(--color-secondary);
+/* Thicker focus line via box-shadow so nothing shifts by 1px */
+.username-container input:focus,
+.email-container input:focus {
+    border-bottom-color: var(--color-secondary);
+    box-shadow: 0 0.0625rem 0 var(--color-secondary);
 }
 
 /* Password */
@@ -115,7 +127,8 @@ body {
 }
 
 .password-input-wrapper:focus-within {
-    border-bottom: 0.1875rem solid var(--color-secondary);
+    border-bottom-color: var(--color-secondary);
+    box-shadow: 0 0.0625rem 0 var(--color-secondary);
 }
 
 .password-input-wrapper input {
@@ -166,33 +179,60 @@ body {
     cursor: pointer;
 }
 
-/* Buttons */
+/* Buttons: shared base */
 #login-btn,
-#signup-btn {
+#signup-btn,
+#signup-submit-btn,
+#back-to-login-btn {
     width: 100%;
     font-family: var(--font-sans, "Roboto"), sans-serif;
     font-size: var(--text-base);
     font-weight: 700;
+    color: var(--color-font-dark);
     padding: 0.85rem 1.5rem;
     border-radius: var(--border-radius);
     cursor: pointer;
 }
 
-/* Login button */
-#login-btn {
+/* Primary (filled) */
+#login-btn,
+#signup-submit-btn {
     background-color: var(--color-secondary);
-    color: var(--color-font-dark);
-    border: none;
+    border: 0.125rem solid var(--color-secondary);
 }
 
-/* Signup section */
+#login-btn:hover,
+#signup-submit-btn:hover {
+    filter: brightness(0.96);
+}
+
+/* Secondary (outlined) */
+#signup-btn,
+#back-to-login-btn {
+    background-color: white;
+    border: 0.125rem solid var(--color-secondary);
+}
+
+#signup-btn:hover,
+#back-to-login-btn:hover {
+    background-color: var(--color-accent);
+}
+
+#login-btn:focus-visible,
+#signup-btn:focus-visible,
+#signup-submit-btn:focus-visible,
+#back-to-login-btn:focus-visible {
+    outline: 0.1875rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+}
+
+/* Bottom section ("New Shopper?" / "Already have an account?") */
 .signup-container {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-/* Divider */
 .signup-divider {
     display: flex;
     align-items: center;
@@ -215,22 +255,6 @@ body {
     white-space: nowrap;
 }
 
-/* Sign up button */
-#signup-btn {
-    background-color: white;
-    color: var(--color-font-dark);
-    border: 0.125rem solid var(--color-secondary);
-}
-
-/* Hover states */
-#login-btn:hover {
-    filter: brightness(0.96);
-}
-
-#signup-btn:hover {
-    background-color: var(--color-accent);
-}
-
 /* Mobile */
 @media (max-width: 768px) {
     #app {
@@ -240,11 +264,19 @@ body {
     #login {
         flex-direction: column;
         min-height: calc(100vh - 2rem);
+        min-height: calc(100dvh - 2rem);
     }
 
     #login .left-container {
         flex: none;
         height: 12rem;
+    }
+
+    @media (max-width: 768px) {
+        #login .left-container img {
+            object-fit: cover;
+            object-position: center top; /* keeps the head and bubble, crops the bottom */
+        }
     }
 
     #login .right-container {
@@ -253,6 +285,7 @@ body {
 
     #login .right-container > h1,
     #login-form,
+    #signup-form,
     .signup-container {
         max-width: 32rem;
     }

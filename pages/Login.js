@@ -21,7 +21,7 @@ export class Login {
     this.usernameLabel = document.createElement("label");
     this.usernameInput = document.createElement("input");
 
-    this.password = new PasswordField({ id: "password" });
+    this.password = new PasswordField({ id: "login-password", label: "Password"});
 
     this.rememberBox = document.createElement("div");
     this.rememberInput = document.createElement("input");

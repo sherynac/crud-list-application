@@ -25,11 +25,13 @@ export class SignUp {
 
     this.password = new PasswordField({
       id: "signup-password",
+      label: "Create Password",
       placeholder: "Create password",
       autocomplete: "new-password",
     });
     this.confirm = new PasswordField({
       id: "signup-confirm",
+      label: "Confirm Password",
       placeholder: "Confirm password",
       autocomplete: "new-password",
     });

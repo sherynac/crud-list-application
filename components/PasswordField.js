@@ -2,8 +2,9 @@
 let passwordFieldCount = 0;
 
 export class PasswordField {
-  constructor({ id, placeholder = "Enter password", autocomplete = "current-password" } = {}) {
+  constructor({ id , label, placeholder = "Enter password", autocomplete = "current-password" } = {}) {
     this.fieldId = id || `password-${passwordFieldCount++}`;
+    this.labelText = label;
     this.placeholder = placeholder;
     this.autocomplete = autocomplete;
     this.visible = false;
@@ -29,8 +30,8 @@ export class PasswordField {
     this.container.className = "password-container";
 
     this.label.htmlFor = this.fieldId;
+    this.label.textContent = this.labelText;
     this.label.className = "visually-hidden";
-    this.label.textContent = this.placeholder;
 
     this.wrapper.className = "password-input-wrapper";
 

@@ -27,6 +27,8 @@ export class Toast {
       document.body.append(this.region);
     }
 
+    this.region.setAttribute("popover", "manual");
+
     this.container = document.createElement("div");
     this.icon = document.createElement("img");
     this.text = document.createElement("span");
@@ -61,6 +63,11 @@ export class Toast {
     this.container.append(this.closeBtn);
     this.closeBtn.append(this.closeImg);
     this.region.append(this.container);
+
+    this.region.append(this.container);
+
+    if (this.region.matches(":popover-open")) this.region.hidePopover();
+    this.region.showPopover();
   }
 
   // Step 4: Behavior

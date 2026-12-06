@@ -2,7 +2,9 @@
 @import url(./auth.css);
 @import url(./header.css);
 @import url(./toast.css);
-@import url(./modal.css);
+@import url(./confirm-modal.css);
+@import url(./product-modal.css);
+@import url(./product-detail.css);
 @import url(./products.css);
 
 * {

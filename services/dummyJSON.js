@@ -22,25 +22,25 @@ export const productService = {
 //     return res.json();
 //   },
 
-//   async add(product) {
-//     const res = await fetch(`${BASE_URL}/products/add`, {
-//       method: "POST",
-//       headers: { "Content-Type": "application/json" },
-//       body: JSON.stringify(product),
-//     });
-//     if (!res.ok) throw new Error(`Failed to add product: ${res.status}`);
-//     return res.json();
-//   },
+  async add(product) {
+    const res = await fetch(`${BASE_URL}/products/add`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(product),
+    });
+    if (!res.ok) throw new Error(`Failed to add product: ${res.status}`);
+    return res.json();
+  },
 
-//   async update(id, changes) {
-//     const res = await fetch(`${BASE_URL}/products/${id}`, {
-//       method: "PUT",
-//       headers: { "Content-Type": "application/json" },
-//       body: JSON.stringify(changes),
-//     });
-//     if (!res.ok) throw new Error(`Failed to update product: ${res.status}`);
-//     return res.json();
-//   },
+  async update(id, changes) {
+    const res = await fetch(`${BASE_URL}/products/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(changes),
+    });
+    if (!res.ok) throw new Error(`Failed to update product: ${res.status}`);
+    return res.json();
+  },
 
   async remove(id) {
     const res = await fetch(`${BASE_URL}/products/${id}`, { method: "DELETE" });

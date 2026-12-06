@@ -1,7 +1,10 @@
+const DEFAULT_THUMBNAIL = "assets/thumbnail.png";
+
 export class ProductRow {
-  constructor(product, { onDelete } = {}) {
+  constructor(product, { onDelete, onOpen } = {}) {
     this.product = product;
     this.onDelete = onDelete;
+    this.onOpen = onOpen;
 
     this.initializeElements();
     this.setAttributes();
@@ -22,10 +25,13 @@ export class ProductRow {
 
   // Step 2: Set attributes
   setAttributes() {
+    this.container.tabIndex = 0;
+    this.container.setAttribute("aria-label", `View ${this.product.title}`);
+
     this.container.className = "product-row";
 
     this.thumb.className = "product-thumb";
-    this.thumb.src = this.product.thumbnail;
+    this.thumb.src = this.product.thumbnail || DEFAULT_THUMBNAIL;    
     this.thumb.alt = "";
 
     this.name.className = "product-name";
@@ -40,7 +46,7 @@ export class ProductRow {
     this.brand.textContent = this.product.brand || "—";
 
     this.price.className = "product-price";
-    this.price.textContent = `Php ${Number(this.product.price).toLocaleString(
+    this.price.textContent = `$ ${Number(this.product.price).toLocaleString(
       "en-PH",
       {
         minimumFractionDigits: 2,
@@ -66,8 +72,35 @@ export class ProductRow {
 
   // Step 4: Behavior
   addEventListeners() {
-    this.deleteBtn.addEventListener("click", () => {
+    this.thumb.addEventListener("error", () => {
+      if (!this.thumb.src.endsWith(DEFAULT_THUMBNAIL)) {
+        this.thumb.src = DEFAULT_THUMBNAIL;
+      }
+    });
+    
+    this.deleteBtn.addEventListener("click", (e) => {
+      e.stopPropagation();                      // don't open the detail modal
       if (this.onDelete) this.onDelete(this.product, this);
     });
+  
+    this.container.addEventListener("click", () => {
+      if (this.onOpen) this.onOpen(this.product, this);
+    });
+  
+    // Keyboard: Enter or Space on the row itself
+    this.container.addEventListener("keydown", (e) => {
+      if (e.target !== this.container) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (this.onOpen) this.onOpen(this.product, this);
+      }
+    });
   }
+  
+  // Refresh the row after an edit
+  update(product) {
+    this.product = product;
+    this.setAttributes();
+  }
+    
 }

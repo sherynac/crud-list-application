@@ -1,0 +1,166 @@
+.product-modal {
+    width: min(40rem, calc(100% - 2rem));
+    padding: 1.5rem 2rem 1.5rem;
+    text-align: left;
+}
+
+.product-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.product-modal-header h2 {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: var(--text-lg);
+}
+
+/* Close button sits in the header flow instead of the corner */
+.product-modal-header .modal-close {
+    position: static;
+}
+
+.product-modal-body {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem 1.25rem;
+}
+
+/* Image picker */
+.product-image-btn {
+    display: grid;
+    place-items: center;
+    width: 10rem;
+    height: 10rem;
+    padding: 0;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: #ffe3d6;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.product-image-placeholder {
+    width: 3rem;
+    height: 3rem;
+    object-fit: contain;
+}
+
+.product-image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-image-btn:focus-visible {
+    outline: 0.1875rem solid var(--color-primary);
+    outline-offset: 0.125rem;
+}
+
+/* Fields */
+.product-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.product-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.4rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 0.125rem solid transparent;
+    background-color: var(--color-accent);
+    border-radius: 0.25rem;
+    font-size: var(--text-xs);
+}
+
+.product-field label {
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.product-field input,
+.product-field textarea {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    color: var(--color-font-dark);
+}
+
+.product-field:focus-within {
+    border-bottom-color: var(--color-secondary);
+}
+
+.product-field .field-error {
+    flex-basis: 100%;
+}
+
+/* Description spans both columns */
+.product-desc {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.product-desc textarea {
+    resize: none;
+}
+
+.product-field.invalid,
+.product-field.invalid:focus-within {
+    border-bottom-color: var(--color-error);
+}
+
+.product-modal .field-error {
+    margin: -0.25rem 0 0;      /* sits close under its field */
+    font-size: var(--text-xs);
+    line-height: 1.2;
+    color: var(--color-error, #d62828);
+  }
+
+.product-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.product-modal-actions .modal-btn {
+    flex: none;
+    min-width: 5.5rem;
+    padding: 0.5rem 1.25rem;
+}
+
+/* This modal uses yellow buttons, not the red confirm style */
+.product-modal .modal-cancel {
+    border-color: var(--color-secondary);
+}
+
+.product-submit {
+    background: var(--color-secondary);
+    border: 0.125rem solid var(--color-secondary);
+    color: var(--color-font-dark);
+}
+
+.product-modal .product-modal-body > .field-error {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: -0.75rem;      /* cancels part of the grid row-gap */
+  }
+
+@media (max-width: 520px) {
+    .product-modal-body {
+        grid-template-columns: 1fr;
+    }
+    .product-image-btn {
+        width: 100%;
+        height: 9rem;
+    }
+}

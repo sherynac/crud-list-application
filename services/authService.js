@@ -1,6 +1,3 @@
-
-// services/authService.js
-
 const LOGIN_URL = "https://dummyjson.com/auth/login";
 const SIGNUP_URL = "https://dummyjson.com/users/add";
 
@@ -8,7 +5,6 @@ const SESSION_KEY = "session";
 const SESSION_MINUTES = 60;
 
 export const authService = {
-  // Log in an existing user
   async login({ username, password, remember }) {
     let res;
 
@@ -53,7 +49,6 @@ export const authService = {
     return session;
   },
 
-  // Register a new user
   async signup({ firstName, lastName, age, username, password }) {
     let res;
 
@@ -84,13 +79,11 @@ export const authService = {
     return data;
   },
 
-  // Log out the current user
   logout() {
     localStorage.removeItem(SESSION_KEY);
     sessionStorage.removeItem(SESSION_KEY);
   },
 
-  // Retrieve the current session
   getCurrentUser() {
     const raw =
       sessionStorage.getItem(SESSION_KEY) ||

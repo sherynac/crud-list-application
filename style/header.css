@@ -1,0 +1,40 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 1rem 2rem;
+    font-size: var(--text-sm);
+}
+
+.header-profile,
+.header-logout {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.header-logout {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.header-logout:hover {
+    opacity: 0.8;
+}
+
+.header-logout:focus-visible {
+    outline: 0.125rem solid white;
+    outline-offset: 0.25rem;
+}
+
+.header img {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+}

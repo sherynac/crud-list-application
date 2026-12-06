@@ -1,4 +1,5 @@
-/* ---------- Brand Kit ---------- */
+/* ---------- Brandkit ---------- */
+
 :root {
   --color-primary: #00437a;
   --color-secondary: #ffd300;
@@ -12,12 +13,19 @@
   --color-font-dark: #1e1919;
 
   --font-sans: "Roboto", sans-serif;
+
+  --text-xs: 0.75rem; 
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
   --border-radius: 0.75rem;
 }
 
 @font-face {
   font-family: "Roboto";
-  src: url("../assets/icons/Roboto-Regular.ttf") format("truetype");
+  src: url("../assets/fonts/Roboto-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -25,7 +33,7 @@
 
 @font-face {
   font-family: "Roboto";
-  src: url("../assets/icons/Roboto-Bold.ttf") format("truetype");
+  src: url("../assets/fonts/Roboto-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;

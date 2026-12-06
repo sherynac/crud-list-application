@@ -10,7 +10,7 @@ function showAuth() {
 
   const auth = new Auth(root, {
     onSignUp: async ({ username, password }) => {
-      await authService.signUp({ username, password });
+      await authService.signup({ username, password });
       auth.showLogin();
     },
     onLogin: async ({ username, password, remember }) => {

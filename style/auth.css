@@ -114,7 +114,7 @@
 .form-error {
   margin: 0;
   color: var(--color-error);
-  font-size: var(--text-sm);
+  font-size: 0.875rem;
 }
 
 .field-error[hidden],
@@ -264,7 +264,7 @@
 .signup-divider p {
   margin: 0;
   color: var(--color-font-dark);
-  font-size: var(--text-sm);
+  font-size: var(--text-xsm);
   opacity: 0.7;
   white-space: nowrap;
 }

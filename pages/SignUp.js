@@ -1,4 +1,3 @@
-// SignUp.js
 import { PasswordField } from "../components/PasswordField.js";
 
 export class SignUp {

@@ -1,10 +1,23 @@
 import { Auth } from "./pages/Auth.js";
+import { authService } from "./services/authService.js";
 
-new Auth(document.getElementById("app"), {
-  onLogin: ({ username, password, remember }) => {
-    console.log("Logging in", username, remember);
+const root = document.getElementById("app");
+
+const auth = new Auth(root, {
+  onSignUp: ({ username, password }) => {
+    try {
+      authService.signUp({ username, password });
+      auth.showLogin();
+    } catch (err) {
+      alert(err.message);
+    }
   },
-  onSignUp: ({ username, email, password }) => {
-    console.log("Signing up", username);
+  onLogin: ({ username, password, remember }) => {
+    try {
+      authService.login({ username, password, remember });
+      // render the shopping page here
+    } catch (err) {
+      alert(err.message);
+    }
   },
 });

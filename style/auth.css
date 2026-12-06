@@ -247,6 +247,29 @@
     grid-column: 1 / -1;
 }
 
+.field-error,
+.form-error {
+    margin: 0;
+    color: var(--color-error);
+    font-size: var(--text-sm);
+}
+
+.field-error[hidden],
+.form-error[hidden] {
+    display: none;
+}
+
+.username-container.invalid input,
+.invalid .password-input-wrapper {
+    border-bottom-color: var(--color-error);
+}
+
+.username-container.invalid input:focus,
+.invalid .password-input-wrapper:focus-within {
+    border-bottom-color: var(--color-error);
+    box-shadow: 0 0.0625rem 0 var(--color-error);
+}
+
 @media (max-width: 768px) {
     .form-row {
         grid-template-columns: 1fr;

@@ -1,5 +1,3 @@
-// components/ProductRow.js
-
 export class ProductRow {
   constructor(product, { onDelete } = {}) {
     this.product = product;
@@ -38,14 +36,17 @@ export class ProductRow {
 
     this.brand.className = "product-brand";
     console.log("TEST BRAND");
-    console.log(this.product.brand)
+    console.log(this.product.brand);
     this.brand.textContent = this.product.brand || "—";
 
     this.price.className = "product-price";
-    this.price.textContent = `Php ${Number(this.product.price).toLocaleString("en-PH", {
+    this.price.textContent = `Php ${Number(this.product.price).toLocaleString(
+      "en-PH",
+      {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
-      })}`;
+      }
+    )}`;
 
     this.deleteBtn.className = "product-delete";
     this.deleteBtn.type = "button";

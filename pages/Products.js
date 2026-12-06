@@ -1,6 +1,7 @@
-// pages/Products.js
 import { Header } from "../components/Header.js";
 import { ProductRow } from "../components/ProductRow.js";
+import { ConfirmModal } from "../components/ConfirmModal.js";
+import { Toast } from "../components/Toast.js";
 import { productService } from "../services/dummyJSON.js";
 
 const PRODUCT_PER_PAGE = 10;
@@ -136,22 +137,26 @@ export class Products {
     this.updateCounts();
   }
 
-  async delete(product, row) {
-    try {
-      await productService.remove(product.id);
-      row.container.remove();
-      this.shown -= 1;
-      this.total -= 1;
-      this.updateCounts();
-    } catch (err) {
-      this.status.textContent = "Could not delete that product.";
-    }
+  delete(product, row) {
+    new ConfirmModal({
+      message: `Delete ${product.title}?`,
+      icon: "assets/delete-pic.png",
+      confirmText: "Delete",
+      onConfirm: async () => {
+        await productService.remove(product.id);   // a failure shows inside the modal
+        row.container.remove();
+        this.shown -= 1;
+        this.total -= 1;
+        this.updateCounts();
+        Toast.show("Product deleted successfully");
+      },
+    }).open();
   }
 
   updateCounts() {
     this.count.textContent = `Displaying ${this.shown} of ${this.total}`;
 
-    const pages = Math.max(1, Math.ceil(this.total / PAGE_SIZE));
+    const pages = Math.max(1, Math.ceil(this.total / PRODUCT_PER_PAGE));
     this.pageText.textContent = `Page ${this.page + 1} of ${pages}`;
     this.prevBtn.disabled = this.page === 0;
     this.nextBtn.disabled = this.page + 1 >= pages;

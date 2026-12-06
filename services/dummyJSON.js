@@ -42,9 +42,9 @@ export const productService = {
 //     return res.json();
 //   },
 
-//   async remove(id) {
-//     const res = await fetch(`${BASE_URL}/products/${id}`, { method: "DELETE" });
-//     if (!res.ok) throw new Error(`Failed to delete product: ${res.status}`);
-//     return res.json();
-//   },
+  async remove(id) {
+    const res = await fetch(`${BASE_URL}/products/${id}`, { method: "DELETE" });
+    if (!res.ok) throw new Error(`Failed to delete product: ${res.status}`);
+    return res.json();
+  },
 };

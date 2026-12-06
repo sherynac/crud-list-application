@@ -1,8 +1,12 @@
-// PasswordField.js
 let passwordFieldCount = 0;
 
 export class PasswordField {
-  constructor({ id , label, placeholder = "Enter password", autocomplete = "current-password" } = {}) {
+  constructor({
+    id,
+    label,
+    placeholder = "Enter password",
+    autocomplete = "current-password",
+  } = {}) {
     this.fieldId = id || `password-${passwordFieldCount++}`;
     this.labelText = label;
     this.placeholder = placeholder;
@@ -75,8 +79,13 @@ export class PasswordField {
   toggleVisibility() {
     this.visible = !this.visible;
     this.input.type = this.visible ? "text" : "password";
-    this.toggleBtn.setAttribute("aria-label", this.visible ? "Hide password" : "Show password");
-    this.toggleIcon.src = this.visible ? "../assets/show-icon.png" : "../assets/hide-icon.png";
+    this.toggleBtn.setAttribute(
+      "aria-label",
+      this.visible ? "Hide password" : "Show password"
+    );
+    this.toggleIcon.src = this.visible
+      ? "../assets/show-icon.png"
+      : "../assets/hide-icon.png";
   }
 
   setError(message) {

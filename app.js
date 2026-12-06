@@ -1,6 +1,7 @@
 import { Auth } from "./pages/Auth.js";
 import { Products } from "./pages/Products.js";
 import { authService } from "./services/authService.js";
+import { ConfirmModal } from "./components/ConfirmModal.js";
 
 const root = document.getElementById("app");
 
@@ -26,8 +27,16 @@ function showShop() {
   const page = new Products({
     username: user?.username,
     onLogout: () => {
-      authService.logout();
-      showAuth();
+      new ConfirmModal({
+        title: "Log out?",
+        icon: "./assets/logout-pic.png",
+        message: "Are you sure you want to logout?",
+        confirmText: "Logout",
+        onConfirm: () => {
+          authService.logout();
+          showAuth();
+        },
+      }).open();
     },
     onAddProduct: () => console.log("Open add product form"),
   });

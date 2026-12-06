@@ -1,10 +1,10 @@
 import { Header } from "../components/Header.js";
 import { ProductRow } from "../components/ProductRow.js";
 import { ConfirmModal } from "../components/ConfirmModal.js";
-import { ProductFormModal } from "../components/AddProductModal.js";
+import { AddProductModal } from "../components/AddProductModal.js";
 import { Toast } from "../components/Toast.js";
-import { productService } from "../services/dummyJSON.js";
-import { ProductDetailModal } from "../components/ProductDetailModal.js";
+import { productService } from "../services/dummyJson.js";
+import { EditProductModal } from "../components/EditProductModal.js";
 
 const PRODUCT_PER_PAGE = 10;
 
@@ -117,21 +117,18 @@ export class Products {
     this.list.replaceChildren();
   
     try {
-      // Each deleted product shifts the real list, so skip that many fewer
-      // and fetch extra to fill the gaps.
       const skip = this.page * PRODUCT_PER_PAGE;
-      const data = await productService.getAll(PRODUCT_PER_PAGE + this.deletedIds.size, skip);
+      const data = await productService.getAll(PRODUCT_PER_PAGE, skip);
   
-      const products = data.products
-        .filter((p) => !this.deletedIds.has(p.id))
-        .slice(0, PRODUCT_PER_PAGE);
+      // A delete emptied the last page: step back one page
+      if (data.products.length === 0 && this.page > 0) {
+        this.page -= 1;
+        return this.load();
+      }
   
-      this.total = data.total - this.deletedIds.size;
-      this.shown = products.length;
-  
-      const rows = products.map((product) => this.createRow(product).container);
-
-      this.list.replaceChildren(...rows);
+      this.total = data.total;
+      this.shown = data.products.length;
+      this.list.replaceChildren(...data.products.map((p) => this.createRow(p).container));
       this.status.textContent = "";
     } catch (err) {
       console.error("load() failed:", err);
@@ -154,9 +151,8 @@ export class Products {
       icon: "assets/delete-pic.png",
       confirmText: "Delete",
       onConfirm: async () => {
-        await productService.remove(product.id);   // a failure shows inside the modal
-        this.deletedIds.add(product.id);
-        await this.load();                         // refetch so the page is full again
+        await productService.remove(product.id);
+        await this.load();
         Toast.show("Product deleted successfully");
       },
     }).open();
@@ -172,27 +168,18 @@ export class Products {
   }
 
   openAddForm() {
-    new ProductFormModal({
+    new AddProductModal({
       onSubmit: async (data) => {
-        const created = await productService.add(data);   // errors show inside the modal
-  
-        // DummyJSON doesn't save it, so show it ourselves on the first page
-        if (this.page === 0) {
-          const row = this.createRow({ ...data, id: created.id });
-          this.list.prepend(row.container);
-          if (this.list.children.length > PRODUCT_PER_PAGE) this.list.lastElementChild.remove();
-        }
-        this.total += 1;
-        this.shown = this.list.children.length;
-        this.updateCounts();
-  
+        await productService.add(data);
+        this.page = 0;               // new products go to the start of the list
+        await this.load();
         Toast.show("Product added successfully");
       },
     }).open();
   }
 
   openDetail(product, row) {
-    new ProductDetailModal({
+    new EditProductModal({
       product,
       onSave: async (changes) => {
         await productService.update(row.product.id, changes);   // errors show inside the modal

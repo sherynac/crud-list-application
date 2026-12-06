@@ -1,7 +1,6 @@
-// components/ProductFormModal.js
 const DEFAULT_THUMBNAIL = "https://demofree.sirv.com/nope-not-here.jpg";
 
-export class ProductFormModal {
+export class AddProductModal {
   constructor({ product = null, onSubmit } = {}) {
     this.product = product;               // null = add, object = edit (prefilled)
     this.onSubmit = onSubmit;

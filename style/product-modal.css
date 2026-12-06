@@ -164,3 +164,41 @@
         height: 9rem;
     }
 }
+
+/* View mode: Brand and Price as gray rows, like the edit fields */
+.product-modal .detail-info {
+    gap: 0.625rem;
+  }
+  
+  .product-modal .detail-info .detail-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: #f4f6fa;
+    font-size: var(--text-xs);
+  }
+  
+  .product-modal .detail-row-label {
+    color: var(--color-primary);
+  }
+  
+  .product-modal .detail-row-value {
+    color: var(--color-font-dark, #1a1a1a);
+    font-weight: 500;
+  }
+  
+  /* Title stays big, no box */
+  .product-modal .detail-info h3 {
+    margin: 0 0 0.25rem;
+    font-size: var(--text-lg, 1.25rem);
+  }
+  
+  /* Description box matches the rows */
+  .product-modal .product-desc-view {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: #f4f6fa;
+  }

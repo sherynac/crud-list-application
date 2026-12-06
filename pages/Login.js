@@ -1,100 +1,122 @@
 // Login.js
-import { createPasswordField } from './PasswordField.js';
+import { PasswordField } from "../components/PasswordField.js";
 
-export function createLogin({ onLogin, onShowSignUp } = {}) {
-  const right = document.createElement('div');
-  right.className = 'right-container';
+export class Login {
+  constructor({ onLogin, onShowSignUp } = {}) {
+    this.onLogin = onLogin;
+    this.onShowSignUp = onShowSignUp;
 
-  const title = document.createElement('h1');
-  title.textContent = 'Login';
+    this.initializeElements();
+    this.setAttributes();
+    this.appendElements();
+    this.addEventListeners();
+  }
 
-  const form = document.createElement('div');
-  form.id = 'login-form';
+  // Step 1: Create elements
+  initializeElements() {
+    this.container = document.createElement("div");
+    this.title = document.createElement("h1");
+    this.form = document.createElement("div");
 
-  // Username
-  const usernameBox = document.createElement('div');
-  usernameBox.className = 'username-container';
+    this.usernameBox = document.createElement("div");
+    this.usernameLabel = document.createElement("label");
+    this.usernameInput = document.createElement("input");
 
-  const usernameLabel = document.createElement('label');
-  usernameLabel.htmlFor = 'username';
-  usernameLabel.className = 'visually-hidden';
-  usernameLabel.textContent = 'Username';
+    this.password = new PasswordField({ id: "password" });
 
-  const usernameInput = document.createElement('input');
-  usernameInput.id = 'username';
-  usernameInput.name = 'username';
-  usernameInput.type = 'text';
-  usernameInput.placeholder = 'Enter username';
-  usernameInput.autocomplete = 'username';
-  usernameInput.required = true;
+    this.rememberBox = document.createElement("div");
+    this.rememberInput = document.createElement("input");
+    this.rememberLabel = document.createElement("label");
 
-  usernameBox.append(usernameLabel, usernameInput);
+    this.loginBtn = document.createElement("button");
 
-  // Password
-  const password = createPasswordField({ id: 'password' });
+    this.signupBox = document.createElement("div");
+    this.signupDivider = document.createElement("div");
+    this.signupText = document.createElement("p");
+    this.signupBtn = document.createElement("button");
+  }
 
-  // Remember me
-  const rememberBox = document.createElement('div');
-  rememberBox.className = 'remember-container';
+  // Step 2: Set attributes
+  setAttributes() {
+    this.container.className = "right-container";
 
-  const rememberInput = document.createElement('input');
-  rememberInput.type = 'checkbox';
-  rememberInput.id = 'remember-me';
-  rememberInput.name = 'rememberMe';
+    this.title.textContent = "Login";
 
-  const rememberLabel = document.createElement('label');
-  rememberLabel.htmlFor = 'remember-me';
-  rememberLabel.textContent = 'Remember Me';
+    this.form.id = "login-form";
 
-  rememberBox.append(rememberInput, rememberLabel);
+    this.usernameBox.className = "username-container";
+    this.usernameLabel.htmlFor = "username";
+    this.usernameLabel.className = "visually-hidden";
+    this.usernameLabel.textContent = "Username";
+    this.usernameInput.id = "username";
+    this.usernameInput.name = "username";
+    this.usernameInput.type = "text";
+    this.usernameInput.placeholder = "Enter username";
+    this.usernameInput.autocomplete = "username";
+    this.usernameInput.required = true;
 
-  // Login button
-  const loginBtn = document.createElement('button');
-  loginBtn.id = 'login-btn';
-  loginBtn.type = 'button';
-  loginBtn.textContent = 'Login';
+    this.rememberBox.className = "remember-container";
+    this.rememberInput.type = "checkbox";
+    this.rememberInput.id = "remember-me";
+    this.rememberInput.name = "rememberMe";
+    this.rememberLabel.htmlFor = "remember-me";
+    this.rememberLabel.textContent = "Remember Me";
 
-  form.append(usernameBox, password.element, rememberBox, loginBtn);
+    this.loginBtn.id = "login-btn";
+    this.loginBtn.type = "button";
+    this.loginBtn.textContent = "Login";
 
-  // Sign up link
-  const signupBox = document.createElement('div');
-  signupBox.className = 'signup-container';
+    this.signupBox.className = "signup-container";
+    this.signupDivider.className = "signup-divider";
+    this.signupText.textContent = "New Shopper?";
+    this.signupBtn.id = "signup-btn";
+    this.signupBtn.type = "button";
+    this.signupBtn.textContent = "Sign Up";
+  }
 
-  const signupDivider = document.createElement('div');
-  signupDivider.className = 'signup-divider';
+  // Step 3: Build the DOM
+  appendElements() {
+    this.container.append(this.title);
 
-  const signupText = document.createElement('p');
-  signupText.textContent = 'New Shopper?';
-  signupDivider.appendChild(signupText);
+    this.container.append(this.form);
+    this.form.append(this.usernameBox);
+    this.usernameBox.append(this.usernameLabel);
+    this.usernameBox.append(this.usernameInput);
 
-  const signupBtn = document.createElement('button');
-  signupBtn.id = 'signup-btn';
-  signupBtn.type = 'button';
-  signupBtn.textContent = 'Sign Up';
+    this.form.append(this.password.container);
 
-  signupBox.append(signupDivider, signupBtn);
+    this.form.append(this.rememberBox);
+    this.rememberBox.append(this.rememberInput);
+    this.rememberBox.append(this.rememberLabel);
 
-  right.append(title, form, signupBox);
+    this.form.append(this.loginBtn);
 
-  // Behavior
-  function submit() {
-    if (!usernameInput.reportValidity() || !password.input.reportValidity()) return;
-    if (onLogin) {
-      onLogin({
-        username: usernameInput.value.trim(),
-        password: password.input.value,
-        remember: rememberInput.checked,
+    this.container.append(this.signupBox);
+    this.signupBox.append(this.signupDivider);
+    this.signupDivider.append(this.signupText);
+    this.signupBox.append(this.signupBtn);
+  }
+
+  // Step 4: Behavior
+  addEventListeners() {
+    this.loginBtn.addEventListener("click", () => this.submit());
+    this.form.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") this.submit();
+    });
+    this.signupBtn.addEventListener("click", () => {
+      if (this.onShowSignUp) this.onShowSignUp();
+    });
+  }
+
+  submit() {
+    if (!this.usernameInput.reportValidity() || !this.password.input.reportValidity()) return;
+
+    if (this.onLogin) {
+      this.onLogin({
+        username: this.usernameInput.value.trim(),
+        password: this.password.input.value,
+        remember: this.rememberInput.checked,
       });
     }
   }
-
-  loginBtn.addEventListener('click', submit);
-  form.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') submit();
-  });
-  signupBtn.addEventListener('click', () => {
-    if (onShowSignUp) onShowSignUp();
-  });
-
-  return right;
 }

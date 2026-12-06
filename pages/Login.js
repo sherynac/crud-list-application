@@ -11,7 +11,6 @@ export class Login {
     this.addEventListeners();
   }
 
-  // Step 1: Create elements
   initializeElements() {
     this.container = document.createElement("div");
     this.title = document.createElement("h1");
@@ -21,7 +20,10 @@ export class Login {
     this.usernameLabel = document.createElement("label");
     this.usernameInput = document.createElement("input");
 
-    this.password = new PasswordField({ id: "login-password", label: "Password"});
+    this.password = new PasswordField({
+      id: "login-password",
+      label: "Password",
+    });
 
     this.rememberBox = document.createElement("div");
     this.rememberInput = document.createElement("input");
@@ -38,7 +40,6 @@ export class Login {
     this.formError = document.createElement("p");
   }
 
-  // Step 2: Set attributes
   setAttributes() {
     this.container.className = "right-container";
 
@@ -85,7 +86,6 @@ export class Login {
     this.formError.hidden = true;
   }
 
-  // Step 3: Build the DOM
   appendElements() {
     this.container.append(this.title);
 
@@ -93,10 +93,10 @@ export class Login {
     this.form.append(this.usernameBox);
     this.usernameBox.append(this.usernameLabel);
     this.usernameBox.append(this.usernameInput);
-    this.usernameBox.append(this.usernameError);   // after usernameInput
+    this.usernameBox.append(this.usernameError); // after usernameInput
 
     this.form.append(this.password.container);
-    this.form.append(this.formError);  
+    this.form.append(this.formError);
 
     this.form.append(this.rememberBox);
     this.rememberBox.append(this.rememberInput);
@@ -110,17 +110,22 @@ export class Login {
     this.signupBox.append(this.signupBtn);
   }
 
-  // Step 4: Behavior
   addEventListeners() {
     this.loginBtn.addEventListener("click", () => this.submit());
     this.form.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") this.submit();
+      if (e.key === "Enter") {
+        this.submit();
+      }
     });
     this.signupBtn.addEventListener("click", () => {
-      if (this.onShowSignUp) this.onShowSignUp();
+      if (this.onShowSignUp) {
+        this.onShowSignUp();
+      }
     });
 
-    this.usernameInput.addEventListener("input", () => this.clearUsernameError());
+    this.usernameInput.addEventListener("input", () =>
+      this.clearUsernameError()
+    );
     this.password.input.addEventListener("input", () => this.clearFormError());
     this.usernameInput.addEventListener("input", () => this.clearFormError());
   }
@@ -128,7 +133,7 @@ export class Login {
   async submit() {
     this.clearFormError();
     let valid = true;
-  
+
     if (!this.usernameInput.value.trim()) {
       this.setUsernameError("Please enter your username");
       valid = false;
@@ -137,8 +142,10 @@ export class Login {
       this.password.setError("Please enter your password");
       valid = false;
     }
-    if (!valid) return;
-  
+    if (!valid) {
+      return;
+    }
+
     this.loginBtn.disabled = true;
     try {
       await this.onLogin?.({
@@ -147,7 +154,6 @@ export class Login {
         remember: this.rememberInput.checked,
       });
     } catch (err) {
-      // e.g. "Invalid username or password" thrown by authService
       this.formError.textContent = err.message;
       this.formError.hidden = false;
       this.usernameBox.classList.add("invalid");
@@ -156,21 +162,21 @@ export class Login {
       this.loginBtn.disabled = false;
     }
   }
-  
+
   setUsernameError(message) {
     this.usernameBox.classList.add("invalid");
     this.usernameInput.setAttribute("aria-invalid", "true");
     this.usernameError.textContent = message;
     this.usernameError.hidden = false;
   }
-  
+
   clearUsernameError() {
     this.usernameBox.classList.remove("invalid");
     this.usernameInput.removeAttribute("aria-invalid");
     this.usernameError.textContent = "";
     this.usernameError.hidden = true;
   }
-  
+
   clearFormError() {
     this.formError.textContent = "";
     this.formError.hidden = true;

@@ -1,7 +1,7 @@
 export class ConfirmModal {
   constructor({
     message = "Are you sure?",
-    icon, // image path for the circle, e.g. "assets/logout-modal.png"
+    icon, // image path for the circle, e.g. "assets/icons/logout-modal.png"
     confirmText = "Confirm",
     cancelText = "Cancel",
     onConfirm,
@@ -18,7 +18,6 @@ export class ConfirmModal {
     this.addEventListeners();
   }
 
-  // Step 1: Create elements
   initializeElements() {
     this.container = document.createElement("dialog");
     this.closeBtn = document.createElement("button");
@@ -31,7 +30,6 @@ export class ConfirmModal {
     this.confirmBtn = document.createElement("button");
   }
 
-  // Step 2: Set attributes
   setAttributes() {
     this.container.className = "modal";
     this.container.setAttribute("aria-label", this.message);
@@ -44,7 +42,7 @@ export class ConfirmModal {
     this.closeBtn.className = "modal-close";
     this.closeBtn.setAttribute("aria-label", "Close");
 
-    this.closeImg.src = "../assets/close-modal.png";
+    this.closeImg.src = "../assets/icons/close-modal.png";
     this.closeImg.alt = "";
 
     this.iconCircle.className = "modal-icon";
@@ -69,7 +67,6 @@ export class ConfirmModal {
     this.confirmBtn.textContent = this.confirmText;
   }
 
-  // Step 3: Build the DOM
   appendElements() {
     this.container.append(this.closeBtn);
     this.closeBtn.append(this.closeImg);
@@ -82,18 +79,17 @@ export class ConfirmModal {
     this.actions.append(this.confirmBtn);
   }
 
-  // Step 4: Behavior
   addEventListeners() {
     this.closeBtn.addEventListener("click", () => this.close());
     this.cancelBtn.addEventListener("click", () => this.close());
     this.confirmBtn.addEventListener("click", () => this.confirm());
 
-    // Clicking the dark backdrop closes it
     this.container.addEventListener("click", (e) => {
-      if (e.target === this.container) this.close();
+      if (e.target === this.container) {
+        this.close();
+      }
     });
 
-    // Remove from the DOM after closing (also runs on Esc)
     this.container.addEventListener("close", () => this.container.remove());
   }
 

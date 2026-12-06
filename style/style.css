@@ -3,18 +3,18 @@
 @import url(./header.css);
 @import url(./toast.css);
 @import url(./confirm-modal.css);
-@import url(./product-modal.css);
-@import url(./product-detail.css);
-@import url(./products.css);
+@import url(./product-add.css);
+@import url(./product-edit.css);
+@import url(./products-view.css);
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    background-color: var(--color-primary);
-    font-family: var(--font-sans, "Roboto"), sans-serif;
-    font-weight: 400;
-    color: var(--color-font-dark);
-    margin: 0;
+  background-color: var(--color-primary);
+  font-family: var(--font-sans, "Roboto"), sans-serif;
+  font-weight: 400;
+  color: var(--color-font-dark);
+  margin: 0;
 }

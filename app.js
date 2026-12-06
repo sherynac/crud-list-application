@@ -29,7 +29,7 @@ function showShop() {
     onLogout: () => {
       new ConfirmModal({
         title: "Log out?",
-        icon: "./assets/logout-pic.png",
+        icon: "./assets/icons/logout-pic.png",
         message: "Are you sure you want to logout?",
         confirmText: "Logout",
         onConfirm: () => {
@@ -44,6 +44,6 @@ function showShop() {
   root.replaceChildren(page.container);
 }
 
-// Skip the login screen if a session already exists
+// session exists
 if (authService.getCurrentUser()) showShop();
 else showAuth();

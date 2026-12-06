@@ -1,4 +1,3 @@
-// components/Toast.js
 export class Toast {
   constructor(message, { variant = "success", duration = 3000 } = {}) {
     this.message = message;
@@ -17,9 +16,7 @@ export class Toast {
     return new Toast(message, options);
   }
 
-  // Step 1: Create elements
   initializeElements() {
-    // One shared region holds every toast, so several can stack
     this.region = document.getElementById("toast-region");
     if (!this.region) {
       this.region = document.createElement("div");
@@ -36,13 +33,18 @@ export class Toast {
     this.closeImg = document.createElement("img");
   }
 
-  // Step 2: Set attributes
   setAttributes() {
     this.container.className = `toast ${this.variant}`;
-    this.container.setAttribute("role", this.variant === "error" ? "alert" : "status");
+    this.container.setAttribute(
+      "role",
+      this.variant === "error" ? "alert" : "status"
+    );
 
     this.icon.className = "toast-icon";
-    this.icon.src = this.variant === "error" ? "assets/toast-error.png" : "assets/toast-success.png";
+    this.icon.src =
+      this.variant === "error"
+        ? "assets/icons/toast-error.png"
+        : "assets/icons/toast-success.png";
     this.icon.alt = "";
 
     this.text.className = "toast-text";
@@ -52,11 +54,10 @@ export class Toast {
     this.closeBtn.className = "toast-close";
     this.closeBtn.setAttribute("aria-label", "Dismiss");
 
-    this.closeImg.src = "assets/close-modal.png";
+    this.closeImg.src = "assets/icons/close-modal.png";
     this.closeImg.alt = "";
   }
 
-  // Step 3: Build the DOM
   appendElements() {
     this.container.append(this.icon);
     this.container.append(this.text);
@@ -66,11 +67,12 @@ export class Toast {
 
     this.region.append(this.container);
 
-    if (this.region.matches(":popover-open")) this.region.hidePopover();
+    if (this.region.matches(":popover-open")) {
+      this.region.hidePopover();
+    }
     this.region.showPopover();
   }
 
-  // Step 4: Behavior
   addEventListeners() {
     this.closeBtn.addEventListener("click", () => this.hide());
   }
@@ -79,7 +81,6 @@ export class Toast {
     this.timer = setTimeout(() => this.hide(), this.duration);
   }
 
-  // Change the message while it is showing, and restart the timer
   setMessage(message) {
     this.text.textContent = message;
     clearTimeout(this.timer);

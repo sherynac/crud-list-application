@@ -19,7 +19,6 @@ export class PasswordField {
     this.addEventListeners();
   }
 
-  // Step 1: Create elements
   initializeElements() {
     this.container = document.createElement("div");
     this.label = document.createElement("label");
@@ -30,7 +29,6 @@ export class PasswordField {
     this.error = document.createElement("p");
   }
 
-  // Step 2: Set attributes
   setAttributes() {
     this.container.className = "password-container";
 
@@ -51,7 +49,7 @@ export class PasswordField {
     this.toggleBtn.className = "toggle-password";
     this.toggleBtn.setAttribute("aria-label", "Show password");
 
-    this.toggleIcon.src = "../assets/hide-icon.png";
+    this.toggleIcon.src = "../assets/icons/hide-icon.png";
     this.toggleIcon.alt = "";
 
     this.error.className = "field-error";
@@ -60,7 +58,6 @@ export class PasswordField {
     this.input.setAttribute("aria-describedby", this.error.id);
   }
 
-  // Step 3: Build the DOM
   appendElements() {
     this.container.append(this.label);
     this.container.append(this.wrapper);
@@ -70,7 +67,6 @@ export class PasswordField {
     this.container.append(this.error);
   }
 
-  // Step 4: Behavior
   addEventListeners() {
     this.toggleBtn.addEventListener("click", () => this.toggleVisibility());
     this.input.addEventListener("input", () => this.clearError());
@@ -84,8 +80,8 @@ export class PasswordField {
       this.visible ? "Hide password" : "Show password"
     );
     this.toggleIcon.src = this.visible
-      ? "../assets/show-icon.png"
-      : "../assets/hide-icon.png";
+      ? "../assets/icons/show-icon.png"
+      : "../assets/icons/hide-icon.png";
   }
 
   setError(message) {

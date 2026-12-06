@@ -1,4 +1,3 @@
-// Auth.js
 import { Login } from "./Login.js";
 import { SignUp } from "./SignUp.js";
 
@@ -15,25 +14,22 @@ export class Auth {
     this.showLogin();
   }
 
-  // Step 1: Create the shared elements
   initializeElements() {
     this.container = document.createElement("section");
     this.leftContainer = document.createElement("div");
     this.leftImage = document.createElement("img");
   }
 
-  // Step 2: Set attributes
   setAttributes() {
     this.container.id = "login";
     this.container.className = "login";
 
     this.leftContainer.className = "left-container";
 
-    this.leftImage.src = "assets/login.gif";
+    this.leftImage.src = "assets/icons/login.gif";
     this.leftImage.alt = "";
   }
 
-  // Step 3: Build the shared DOM (left side only, created once)
   appendElements() {
     this.container.append(this.leftContainer);
     this.leftContainer.append(this.leftImage);
@@ -48,16 +44,20 @@ export class Auth {
   }
 
   showLogin() {
-    this.show(new Login({
-      onLogin: this.onLogin,
-      onShowSignUp: () => this.showSignUp(),
-    }));
+    this.show(
+      new Login({
+        onLogin: this.onLogin,
+        onShowSignUp: () => this.showSignUp(),
+      })
+    );
   }
 
   showSignUp() {
-    this.show(new SignUp({
-      onSignUp: this.onSignUp,
-      onShowLogin: () => this.showLogin(),
-    }));
+    this.show(
+      new SignUp({
+        onSignUp: this.onSignUp,
+        onShowLogin: () => this.showLogin(),
+      })
+    );
   }
 }

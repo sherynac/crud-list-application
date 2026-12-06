@@ -1,4 +1,4 @@
-const DEFAULT_THUMBNAIL = "assets/thumbnail.png";
+const DEFAULT_THUMBNAIL = "assets/icons/thumbnail.png";
 
 export class EditProductModal {
   constructor({ product, onSave } = {}) {
@@ -81,18 +81,18 @@ export class EditProductModal {
 
     this.editBtn.type = "button";
     this.editBtn.setAttribute("aria-label", "Edit product");
-    this.editImg.src = "assets/edit-icon.png";
+    this.editImg.src = "assets/icons/edit-icon.png";
     this.editImg.alt = "";
 
     this.saveBtn.type = "button";
     this.saveBtn.setAttribute("aria-label", "Save changes");
-    this.saveImg.src = "assets/check-icon.png";
+    this.saveImg.src = "assets/icons/check-icon.png";
     this.saveImg.alt = "";
 
     this.closeBtn.type = "button";
     this.closeBtn.className = "modal-close";
     this.closeBtn.setAttribute("aria-label", "Close");
-    this.closeImg.src = "assets/close-modal.png";
+    this.closeImg.src = "assets/icons/close-modal.png";
     this.closeImg.alt = "";
 
     this.body.className = "product-modal-body";
@@ -323,7 +323,10 @@ export class EditProductModal {
 
   readImage() {
     const file = this.fileInput.files[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
+
     const reader = new FileReader();
     reader.addEventListener("load", () => {
       this.thumbnail = reader.result;

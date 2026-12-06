@@ -2,7 +2,7 @@ const DEFAULT_THUMBNAIL = "https://demofree.sirv.com/nope-not-here.jpg";
 
 export class AddProductModal {
   constructor({ product = null, onSubmit } = {}) {
-    this.product = product;               // null = add, object = edit (prefilled)
+    this.product = product; // null = add, object = edit (prefilled)
     this.onSubmit = onSubmit;
     this.thumbnail = product?.thumbnail || "";
     this.initializeElements();
@@ -11,7 +11,6 @@ export class AddProductModal {
     this.addEventListeners();
   }
 
-  // Step 1: Create elements
   initializeElements() {
     this.container = document.createElement("dialog");
 
@@ -58,7 +57,6 @@ export class AddProductModal {
     this.submitBtn = document.createElement("button");
   }
 
-  // Step 2: Set attributes
   setAttributes() {
     this.container.className = "modal product-modal";
     this.container.setAttribute("aria-labelledby", "product-modal-title");
@@ -70,7 +68,7 @@ export class AddProductModal {
     this.closeBtn.type = "button";
     this.closeBtn.className = "modal-close";
     this.closeBtn.setAttribute("aria-label", "Close");
-    this.closeImg.src = "assets/close-modal.png";
+    this.closeImg.src = "assets/icons/close-modal.png";
     this.closeImg.alt = "";
 
     this.body.className = "product-modal-body";
@@ -90,12 +88,42 @@ export class AddProductModal {
 
     this.fields.className = "product-fields";
 
-    this.setupField(this.nameField, this.nameLabel, this.nameInput, this.nameError,
-      { id: "product-name", label: "Product Name:", placeholder: "Enter product name", type: "text" });
-    this.setupField(this.brandField, this.brandLabel, this.brandInput, this.brandError,
-      { id: "product-brand", label: "Brand:", placeholder: "Enter brand", type: "text" });
-    this.setupField(this.priceField, this.priceLabel, this.priceInput, this.priceError,
-      { id: "product-price", label: "Price:", placeholder: "Enter price", type: "number" });
+    this.setupField(
+      this.nameField,
+      this.nameLabel,
+      this.nameInput,
+      this.nameError,
+      {
+        id: "product-name",
+        label: "Product Name:",
+        placeholder: "Enter product name",
+        type: "text",
+      }
+    );
+    this.setupField(
+      this.brandField,
+      this.brandLabel,
+      this.brandInput,
+      this.brandError,
+      {
+        id: "product-brand",
+        label: "Brand:",
+        placeholder: "Enter brand",
+        type: "text",
+      }
+    );
+    this.setupField(
+      this.priceField,
+      this.priceLabel,
+      this.priceInput,
+      this.priceError,
+      {
+        id: "product-price",
+        label: "Price:",
+        placeholder: "Enter price",
+        type: "number",
+      }
+    );
     this.priceInput.min = "0";
     this.priceInput.step = "0.01";
 
@@ -120,18 +148,24 @@ export class AddProductModal {
     this.submitBtn.className = "modal-btn product-submit";
     this.submitBtn.textContent = this.product ? "Save" : "Add";
 
-    // Prefill when editing
     if (this.product) {
       this.nameInput.value = this.product.title ?? "";
       this.brandInput.value = this.product.brand ?? "";
       this.priceInput.value = this.product.price ?? "";
       this.descInput.value = this.product.description ?? "";
-      if (this.thumbnail) this.showPreview(this.thumbnail);
+      if (this.thumbnail) {
+        this.showPreview(this.thumbnail);
+      }
     }
   }
 
-  // Shared setup for the three "label + input" pills
-  setupField(field, label, input, error, { id, label: text, placeholder, type }) {
+  setupField(
+    field,
+    label,
+    input,
+    error,
+    { id, label: text, placeholder, type }
+  ) {
     field.className = "product-field";
     label.htmlFor = id;
     label.textContent = text;
@@ -175,7 +209,6 @@ export class AddProductModal {
     this.actions.append(this.submitBtn);
   }
 
-  // Step 4: Behavior
   addEventListeners() {
     this.closeBtn.addEventListener("click", () => this.close());
     this.cancelBtn.addEventListener("click", () => this.close());
@@ -192,10 +225,18 @@ export class AddProductModal {
     });
 
     // Clear each error as the user edits that field
-    this.nameInput.addEventListener("input", () => this.clearError(this.nameField, this.nameError));
-    this.brandInput.addEventListener("input", () => this.clearError(this.brandField, this.brandError));
-    this.priceInput.addEventListener("input", () => this.clearError(this.priceField, this.priceError));
-    this.descInput.addEventListener("input", () => this.clearError(this.descField, this.descError));
+    this.nameInput.addEventListener("input", () =>
+      this.clearError(this.nameField, this.nameError)
+    );
+    this.brandInput.addEventListener("input", () =>
+      this.clearError(this.brandField, this.brandError)
+    );
+    this.priceInput.addEventListener("input", () =>
+      this.clearError(this.priceField, this.priceError)
+    );
+    this.descInput.addEventListener("input", () =>
+      this.clearError(this.descField, this.descError)
+    );
 
     this.container.addEventListener("click", (e) => {
       if (e.target === this.container) this.close();
@@ -215,11 +256,13 @@ export class AddProductModal {
 
   readImage() {
     const file = this.fileInput.files[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
 
     const reader = new FileReader();
     reader.addEventListener("load", () => {
-      this.thumbnail = reader.result;     // data URL, no upload server needed
+      this.thumbnail = reader.result; // data URL, no upload server needed
       this.showPreview(this.thumbnail);
     });
     reader.readAsDataURL(file);
@@ -253,7 +296,11 @@ export class AddProductModal {
     const description = this.descInput.value.trim();
 
     if (!title) {
-      this.setError(this.nameField, this.nameError, "Please enter a product name");
+      this.setError(
+        this.nameField,
+        this.nameError,
+        "Please enter a product name"
+      );
       valid = false;
     }
     if (!brand) {
@@ -261,11 +308,19 @@ export class AddProductModal {
       valid = false;
     }
     if (!(price > 0)) {
-      this.setError(this.priceField, this.priceError, "Enter a price greater than 0");
+      this.setError(
+        this.priceField,
+        this.priceError,
+        "Enter a price greater than 0"
+      );
       valid = false;
     }
     if (!description) {
-      this.setError(this.descField, this.descError, "Please enter a description");
+      this.setError(
+        this.descField,
+        this.descError,
+        "Please enter a description"
+      );
       valid = false;
     }
     if (!valid) return;
@@ -277,7 +332,7 @@ export class AddProductModal {
         brand,
         price,
         description,
-        thumbnail: this.thumbnail,   // "" if nothing was picked
+        thumbnail: this.thumbnail, // "" if nothing was picked
       });
       this.close();
     } catch (err) {

@@ -11,7 +11,6 @@ export class SignUp {
     this.addEventListeners();
   }
 
-  // Step 1: Create elements
   initializeElements() {
     this.container = document.createElement("div");
     this.title = document.createElement("h1");
@@ -45,7 +44,6 @@ export class SignUp {
     this.loginBtn = document.createElement("button");
   }
 
-  // Step 2: Set attributes
   setAttributes() {
     this.container.className = "right-container";
 
@@ -63,7 +61,10 @@ export class SignUp {
     this.usernameInput.type = "text";
     this.usernameInput.placeholder = "Choose a username";
     this.usernameInput.autocomplete = "username";
-    this.usernameInput.setAttribute("aria-describedby", "signup-username-error");
+    this.usernameInput.setAttribute(
+      "aria-describedby",
+      "signup-username-error"
+    );
 
     this.usernameError.className = "field-error";
     this.usernameError.id = "signup-username-error";
@@ -81,7 +82,6 @@ export class SignUp {
     this.loginBtn.textContent = "Login";
   }
 
-  // Step 3: Build the DOM
   appendElements() {
     this.container.append(this.title);
 
@@ -104,18 +104,24 @@ export class SignUp {
     this.loginBox.append(this.loginBtn);
   }
 
-  // Step 4: Behavior
   addEventListeners() {
     this.submitBtn.addEventListener("click", () => this.submit());
+
     this.form.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") this.submit();
-    });
-    this.loginBtn.addEventListener("click", () => {
-      if (this.onShowLogin) this.onShowLogin();
+      if (e.key === "Enter") {
+        this.submit();
+      }
     });
 
-    // Clear each error as soon as the user edits that field
-    this.usernameInput.addEventListener("input", () => this.clearUsernameError());
+    this.loginBtn.addEventListener("click", () => {
+      if (this.onShowLogin) {
+        this.onShowLogin();
+      }
+    });
+
+    this.usernameInput.addEventListener("input", () =>
+      this.clearUsernameError()
+    );
   }
 
   async submit() {
@@ -128,15 +134,20 @@ export class SignUp {
       this.setUsernameError("Please choose a username");
       valid = false;
     }
+
     if (this.password.input.value.length < 8) {
       this.password.setError("Password must be at least 8 characters");
       valid = false;
     }
+
     if (this.confirm.input.value !== this.password.input.value) {
       this.confirm.setError("Passwords do not match");
       valid = false;
     }
-    if (!valid) return;
+
+    if (!valid) {
+      return;
+    }
 
     this.submitBtn.disabled = true;
     try {

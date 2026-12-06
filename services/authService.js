@@ -10,15 +10,22 @@ export const authService = {
       res = await fetch(LOGIN_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password, expiresInMins: SESSION_MINUTES }),
+        body: JSON.stringify({
+          username,
+          password,
+          expiresInMins: SESSION_MINUTES,
+        }),
       });
     } catch {
       throw new Error("Could not reach the server. Check your connection.");
     }
 
-    if (res.status === 400) throw new Error("Invalid username or password");
-    if (!res.ok) throw new Error("Login failed. Please try again.");
-
+    if (res.status === 400) {
+      throw new Error("Invalid username or password");
+    }
+    if (!res.ok) {
+      throw new Error("Login failed. Please try again.");
+    }
     const data = await res.json();
     const session = {
       username: data.username,
@@ -28,7 +35,6 @@ export const authService = {
       expiresAt: Date.now() + SESSION_MINUTES * 60 * 1000,
     };
 
-    // "Remember me" decides how long the session lasts
     const store = remember ? localStorage : sessionStorage;
     store.setItem(SESSION_KEY, JSON.stringify(session));
     return session;
@@ -40,18 +46,19 @@ export const authService = {
   },
 
   getCurrentUser() {
-    const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+    const raw =
+      sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
     if (!raw) return null;
 
     try {
       const session = JSON.parse(raw);
       if (session.expiresAt && session.expiresAt < Date.now()) {
-        this.logout();            // expired
+        this.logout();
         return null;
       }
       return session;
     } catch {
-      this.logout();              // corrupted data
+      this.logout();
       return null;
     }
   },

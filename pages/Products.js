@@ -2,9 +2,9 @@ import { Header } from "../components/Header.js";
 import { ProductRow } from "../components/ProductRow.js";
 import { ConfirmModal } from "../components/ConfirmModal.js";
 import { AddProductModal } from "../components/AddProductModal.js";
+import { EditProductModal } from "../components/EditProductModal.js";
 import { Toast } from "../components/Toast.js";
 import { productService } from "../services/dummyJson.js";
-import { EditProductModal } from "../components/EditProductModal.js";
 
 const PRODUCT_PER_PAGE = 10;
 
@@ -26,11 +26,13 @@ export class Products {
     this.load();
   }
 
-  // Step 1: Create elements
   initializeElements() {
     this.container = document.createElement("div");
 
-    this.header = new Header({ username: this.username, onLogout: this.onLogout });
+    this.header = new Header({
+      username: this.username,
+      onLogout: this.onLogout,
+    });
 
     this.main = document.createElement("main");
     this.topRow = document.createElement("div");
@@ -50,7 +52,6 @@ export class Products {
     this.nextBtn = document.createElement("button");
   }
 
-  // Step 2: Set attributes
   setAttributes() {
     this.container.className = "shop-page";
     this.main.className = "products-main";
@@ -78,7 +79,6 @@ export class Products {
     this.nextBtn.textContent = "Next";
   }
 
-  // Step 3: Build the DOM
   appendElements() {
     this.container.append(this.header.container);
     this.container.append(this.main);
@@ -100,7 +100,6 @@ export class Products {
     this.pagination.append(this.nextBtn);
   }
 
-  // Step 4: Behavior
   addEventListeners() {
     this.addBtn.addEventListener("click", () => this.openAddForm());
     this.prevBtn.addEventListener("click", () => this.goTo(this.page - 1));
@@ -115,26 +114,28 @@ export class Products {
   async load() {
     this.status.textContent = "Loading products...";
     this.list.replaceChildren();
-  
+
     try {
       const skip = this.page * PRODUCT_PER_PAGE;
       const data = await productService.getAll(PRODUCT_PER_PAGE, skip);
-  
+
       // A delete emptied the last page: step back one page
       if (data.products.length === 0 && this.page > 0) {
         this.page -= 1;
         return this.load();
       }
-  
+
       this.total = data.total;
       this.shown = data.products.length;
-      this.list.replaceChildren(...data.products.map((p) => this.createRow(p).container));
+      this.list.replaceChildren(
+        ...data.products.map((p) => this.createRow(p).container)
+      );
       this.status.textContent = "";
     } catch (err) {
       console.error("load() failed:", err);
       this.status.textContent = "Could not load products. Please try again.";
     }
-  
+
     this.updateCounts();
   }
 
@@ -144,11 +145,11 @@ export class Products {
       onOpen: (p, row) => this.openDetail(p, row),
     });
   }
-  
+
   delete(product) {
     new ConfirmModal({
       message: `Delete ${product.title}?`,
-      icon: "assets/delete-pic.png",
+      icon: "assets/icons/delete-pic.png",
       confirmText: "Delete",
       onConfirm: async () => {
         await productService.remove(product.id);
@@ -171,7 +172,7 @@ export class Products {
     new AddProductModal({
       onSubmit: async (data) => {
         await productService.add(data);
-        this.page = 0;               // new products go to the start of the list
+        this.page = 0; // new products go to the start of the list
         await this.load();
         Toast.show("Product added successfully");
       },
@@ -182,8 +183,8 @@ export class Products {
     new EditProductModal({
       product,
       onSave: async (changes) => {
-        await productService.update(row.product.id, changes);   // errors show inside the modal
-        row.update({ ...row.product, ...changes });             // refresh the list row
+        await productService.update(row.product.id, changes);
+        row.update({ ...row.product, ...changes });
         Toast.show("Successfully edited the product");
       },
     }).open();

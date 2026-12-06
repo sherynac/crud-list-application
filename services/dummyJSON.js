@@ -1,8 +1,7 @@
-// services/dummyJSON.js
 const BASE_URL = "https://dummyjson.com";
 const PRODUCT_PER_PAGE = 10;
 
-let apiCache = null;                                   // all DummyJSON products
+let apiCache = null;
 let state = { added: [], edits: {}, deleted: [] };
 let nextLocalId = 1;
 
@@ -20,7 +19,11 @@ async function callApi(path, options) {
 async function loadAll() {
   if (!apiCache) {
     const res = await fetch(`${BASE_URL}/products?limit=0`);
-    if (!res.ok) throw new Error(`Failed to load products: ${res.status}`);
+
+    if (!res.ok) {
+      throw new Error(`Failed to load products: ${res.status}`);
+    }
+
     apiCache = (await res.json()).products;
   }
   const fromApi = apiCache
@@ -32,7 +35,12 @@ async function loadAll() {
 export const productService = {
   async getAll(limit = PRODUCT_PER_PAGE, skip = 0) {
     const all = await loadAll();
-    return { products: all.slice(skip, skip + limit), total: all.length, skip, limit };
+    return {
+      products: all.slice(skip, skip + limit),
+      total: all.length,
+      skip,
+      limit,
+    };
   },
 
   async add(product) {
@@ -41,7 +49,7 @@ export const productService = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(product),
     });
-    // DummyJSON always answers with id 195, so make a unique id
+
     const created = { ...product, id: `local-${nextLocalId++}` };
     state.added.unshift(created);
     return created;
@@ -50,7 +58,7 @@ export const productService = {
   async update(id, changes) {
     const local = state.added.find((p) => sameId(p.id, id));
     if (local) {
-      Object.assign(local, changes);            // not on DummyJSON, so no API call
+      Object.assign(local, changes);
     } else {
       await callApi(`/products/${id}`, {
         method: "PUT",

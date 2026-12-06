@@ -1,44 +1,37 @@
+/* ---------- Brand Kit ---------- */
 :root {
-    --color-primary: #00437A;
-    --color-secondary: #FFD300;
-    --color-tertiary: #FF7A00;
-    --color-accent: #F4F6F9;
-    --color-warning: #FF5757;
-    --color-error: #d93025;
-    --color-safe: #bfecac;
-    --color-safe-border: #00bf63;
-    --color-font-light: #FFFFFF;
-    --color-font-dark: #1e1919;
+  --color-primary: #00437a;
+  --color-secondary: #ffd300;
+  --color-tertiary: #ff7a00;
+  --color-accent: #f4f6f9;
+  --color-warning: #ff5757;
+  --color-error: #d93025;
+  --color-safe: #bfecac;
+  --color-safe-border: #00bf63;
+  --color-font-light: #ffffff;
+  --color-font-dark: #1e1919;
 
-    --font-sans: "Roboto", sans-serif;
-
-    --text-xs: 0.75rem;    /* 12px - small captions / muted prefixes */
-    --text-sm: 0.875rem;   /* 14px - body copy, descriptions, inputs */
-    --text-base: 1rem;     /* 16px - buttons, primary labels, prices */
-    --text-lg: 1.25rem;    /* 20px - modal headings / card titles */
-    --text-xl: 1.75rem;    /* 28px - main page header ("Products") */
-
-    --border-radius: 0.75rem;
+  --font-sans: "Roboto", sans-serif;
+  --border-radius: 0.75rem;
 }
 
 @font-face {
-    font-family: "Roboto";
-    src: url("../assets/Roboto-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Roboto";
+  src: url("../assets/icons/Roboto-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "Roboto";
-    src: url("../assets/Roboto-Bold.ttf") format("truetype");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Roboto";
+  src: url("../assets/icons/Roboto-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 body {
-    font-family: var(--font-sans);
-    color: var(--color-font-dark);
+  font-family: var(--font-sans);
+  color: var(--color-font-dark);
 }
-

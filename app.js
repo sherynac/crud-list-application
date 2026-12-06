@@ -8,21 +8,13 @@ function showAuth() {
   root.classList.remove("shop");
 
   const auth = new Auth(root, {
-    onSignUp: ({ username, password }) => {
-      try {
-        authService.signUp({ username, password });
-        auth.showLogin();
-      } catch (err) {
-        alert(err.message);
-      }
+    onSignUp: async ({ username, password }) => {
+      await authService.signUp({ username, password });
+      auth.showLogin();
     },
-    onLogin: ({ username, password, remember }) => {
-      try {
-        authService.login({ username, password, remember });
-        showShop();
-      } catch (err) {
-        alert(err.message);
-      }
+    onLogin: async ({ username, password, remember }) => {
+      await authService.login({ username, password, remember });
+      showShop();
     },
   });
 }

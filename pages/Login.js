@@ -33,6 +33,9 @@ export class Login {
     this.signupDivider = document.createElement("div");
     this.signupText = document.createElement("p");
     this.signupBtn = document.createElement("button");
+
+    this.usernameError = document.createElement("p");
+    this.formError = document.createElement("p");
   }
 
   // Step 2: Set attributes
@@ -71,6 +74,15 @@ export class Login {
     this.signupBtn.id = "signup-btn";
     this.signupBtn.type = "button";
     this.signupBtn.textContent = "Sign Up";
+
+    this.usernameError.className = "field-error";
+    this.usernameError.id = "username-error";
+    this.usernameError.hidden = true;
+    this.usernameInput.setAttribute("aria-describedby", "username-error");
+
+    this.formError.className = "form-error";
+    this.formError.setAttribute("role", "alert");
+    this.formError.hidden = true;
   }
 
   // Step 3: Build the DOM
@@ -81,8 +93,10 @@ export class Login {
     this.form.append(this.usernameBox);
     this.usernameBox.append(this.usernameLabel);
     this.usernameBox.append(this.usernameInput);
+    this.usernameBox.append(this.usernameError);   // after usernameInput
 
     this.form.append(this.password.container);
+    this.form.append(this.formError);  
 
     this.form.append(this.rememberBox);
     this.rememberBox.append(this.rememberInput);
@@ -105,17 +119,62 @@ export class Login {
     this.signupBtn.addEventListener("click", () => {
       if (this.onShowSignUp) this.onShowSignUp();
     });
+
+    this.usernameInput.addEventListener("input", () => this.clearUsernameError());
+    this.password.input.addEventListener("input", () => this.clearFormError());
+    this.usernameInput.addEventListener("input", () => this.clearFormError());
   }
 
-  submit() {
-    if (!this.usernameInput.reportValidity() || !this.password.input.reportValidity()) return;
-
-    if (this.onLogin) {
-      this.onLogin({
+  async submit() {
+    this.clearFormError();
+    let valid = true;
+  
+    if (!this.usernameInput.value.trim()) {
+      this.setUsernameError("Please enter your username");
+      valid = false;
+    }
+    if (!this.password.input.value) {
+      this.password.setError("Please enter your password");
+      valid = false;
+    }
+    if (!valid) return;
+  
+    this.loginBtn.disabled = true;
+    try {
+      await this.onLogin?.({
         username: this.usernameInput.value.trim(),
         password: this.password.input.value,
         remember: this.rememberInput.checked,
       });
+    } catch (err) {
+      // e.g. "Invalid username or password" thrown by authService
+      this.formError.textContent = err.message;
+      this.formError.hidden = false;
+      this.usernameBox.classList.add("invalid");
+      this.password.container.classList.add("invalid");
+    } finally {
+      this.loginBtn.disabled = false;
     }
+  }
+  
+  setUsernameError(message) {
+    this.usernameBox.classList.add("invalid");
+    this.usernameInput.setAttribute("aria-invalid", "true");
+    this.usernameError.textContent = message;
+    this.usernameError.hidden = false;
+  }
+  
+  clearUsernameError() {
+    this.usernameBox.classList.remove("invalid");
+    this.usernameInput.removeAttribute("aria-invalid");
+    this.usernameError.textContent = "";
+    this.usernameError.hidden = true;
+  }
+  
+  clearFormError() {
+    this.formError.textContent = "";
+    this.formError.hidden = true;
+    this.usernameBox.classList.remove("invalid");
+    this.password.container.classList.remove("invalid");
   }
 }

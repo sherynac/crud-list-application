@@ -22,6 +22,7 @@ export class SignUp {
     this.usernameBox = document.createElement("div");
     this.usernameLabel = document.createElement("label");
     this.usernameInput = document.createElement("input");
+    this.usernameError = document.createElement("p");
 
     this.password = new PasswordField({
       id: "signup-password",
@@ -56,16 +57,17 @@ export class SignUp {
 
     this.usernameBox.className = "username-container span-2";
     this.usernameLabel.htmlFor = "signup-username";
-    this.usernameLabel.className = "visually-hidden";
     this.usernameLabel.textContent = "Username";
     this.usernameInput.id = "signup-username";
     this.usernameInput.name = "username";
     this.usernameInput.type = "text";
     this.usernameInput.placeholder = "Choose a username";
     this.usernameInput.autocomplete = "username";
-    this.usernameInput.required = true;
+    this.usernameInput.setAttribute("aria-describedby", "signup-username-error");
 
-    this.password.input.minLength = 8;
+    this.usernameError.className = "field-error";
+    this.usernameError.id = "signup-username-error";
+    this.usernameError.hidden = true;
 
     this.submitBtn.id = "signup-submit-btn";
     this.submitBtn.type = "button";
@@ -89,10 +91,11 @@ export class SignUp {
     this.row.append(this.usernameBox);
     this.usernameBox.append(this.usernameLabel);
     this.usernameBox.append(this.usernameInput);
-    
+    this.usernameBox.append(this.usernameError);
+
     this.row.append(this.password.container);
     this.row.append(this.confirm.container);
-    
+
     this.form.append(this.submitBtn);
 
     this.container.append(this.loginBox);
@@ -110,24 +113,55 @@ export class SignUp {
     this.loginBtn.addEventListener("click", () => {
       if (this.onShowLogin) this.onShowLogin();
     });
+
+    // Clear each error as soon as the user edits that field
+    this.usernameInput.addEventListener("input", () => this.clearUsernameError());
   }
 
-  submit() {
-    // Passwords must match
-    const mismatch = this.confirm.input.value !== this.password.input.value;
-    this.confirm.input.setCustomValidity(mismatch ? "Passwords do not match" : "");
+  async submit() {
+    this.clearUsernameError();
+    this.password.clearError();
+    this.confirm.clearError();
+    let valid = true;
 
-    const valid =
-      this.usernameInput.reportValidity() &&
-      this.password.input.reportValidity() &&
-      this.confirm.input.reportValidity();
+    if (!this.usernameInput.value.trim()) {
+      this.setUsernameError("Please choose a username");
+      valid = false;
+    }
+    if (this.password.input.value.length < 8) {
+      this.password.setError("Password must be at least 8 characters");
+      valid = false;
+    }
+    if (this.confirm.input.value !== this.password.input.value) {
+      this.confirm.setError("Passwords do not match");
+      valid = false;
+    }
     if (!valid) return;
 
-    if (this.onSignUp) {
-      this.onSignUp({
+    this.submitBtn.disabled = true;
+    try {
+      await this.onSignUp?.({
         username: this.usernameInput.value.trim(),
         password: this.password.input.value,
       });
+    } catch (err) {
+      this.setUsernameError(err.message); // e.g. "Username already taken"
+    } finally {
+      this.submitBtn.disabled = false;
     }
+  }
+
+  setUsernameError(message) {
+    this.usernameBox.classList.add("invalid");
+    this.usernameInput.setAttribute("aria-invalid", "true");
+    this.usernameError.textContent = message;
+    this.usernameError.hidden = false;
+  }
+
+  clearUsernameError() {
+    this.usernameBox.classList.remove("invalid");
+    this.usernameInput.removeAttribute("aria-invalid");
+    this.usernameError.textContent = "";
+    this.usernameError.hidden = true;
   }
 }

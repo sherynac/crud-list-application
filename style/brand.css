@@ -4,6 +4,7 @@
     --color-tertiary: #FF7A00;
     --color-accent: #F4F6F9;
     --color-warning: #FF5757;
+    --color-error: #d93025;
     --color-safe: #bfecac;
     --color-safe-border: #00bf63;
     --color-font-light: #FFFFFF;
@@ -39,4 +40,27 @@
 body {
     font-family: var(--font-sans);
     color: var(--color-font-dark);
+}
+
+.field-error,
+.form-error {
+    margin: 0;
+    color: var(--color-error);
+    font-size: var(--text-sm);
+}
+
+.field-error[hidden],
+.form-error[hidden] {
+    display: none;
+}
+
+.username-container.invalid input,
+.invalid .password-input-wrapper {
+    border-bottom-color: var(--color-error);
+}
+
+.username-container.invalid input:focus,
+.invalid .password-input-wrapper:focus-within {
+    border-bottom-color: var(--color-error);
+    box-shadow: 0 0.0625rem 0 var(--color-error);
 }

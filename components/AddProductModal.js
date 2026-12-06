@@ -6,7 +6,6 @@ export class ProductFormModal {
     this.product = product;               // null = add, object = edit (prefilled)
     this.onSubmit = onSubmit;
     this.thumbnail = product?.thumbnail || "";
-
     this.initializeElements();
     this.setAttributes();
     this.appendElements();
@@ -81,7 +80,7 @@ export class ProductFormModal {
     this.imageBtn.className = "product-image-btn";
     this.imageBtn.setAttribute("aria-label", "Upload product image");
     this.imagePlaceholder.className = "product-image-placeholder";
-    this.imagePlaceholder.src = "assets/upload-icon.png";
+    this.imagePlaceholder.src = DEFAULT_THUMBNAIL;
     this.imagePlaceholder.alt = "";
     this.imagePreview.className = "product-image-preview";
     this.imagePreview.alt = "";
@@ -279,7 +278,7 @@ export class ProductFormModal {
         brand,
         price,
         description,
-        thumbnail: this.thumbnail || DEFAULT_THUMBNAIL,   // default when no image picked
+        thumbnail: this.thumbnail,   // "" if nothing was picked
       });
       this.close();
     } catch (err) {
